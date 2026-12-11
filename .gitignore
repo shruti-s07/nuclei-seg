@@ -1,0 +1,22 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (the HF token lives in the user environment, never in the repo)
+.env
+*.env
+
+# Data: download BBBC039 yourself (see README); only the split lists are kept
+data/raw/
+data/test/
+data/validation/
+data/cache/
+
+# Large regenerable outputs
+results/**/labels/
+*.npy
+*.sec
+results_test.log
+results/local_run/run.log
