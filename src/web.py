@@ -40,7 +40,8 @@ PHASE_NAMES = {"sub_G1": "SUB-G1", "G1": "G1", "S": "S", "G2_M": "G2/M", "above_
 GATES_TEXT = "; ".join(f"{p} {lo:g}–{hi:g} N" if np.isfinite(hi) else f"{p} ≥ {lo:g} N"
                        for p, (lo, hi) in GATES.items())
 ROOT = Path(__file__).resolve().parent.parent
-app = Flask(__name__)
+# Static files live in public/ so Vercel can serve them from its CDN; Flask serves the same folder locally.
+app = Flask(__name__, static_folder=str(ROOT / "public" / "static"), static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 
 

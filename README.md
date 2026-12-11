@@ -181,7 +181,7 @@ nuclei differ in size and in how they touch.
 
 ## Reproduce
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-full.txt                # requirements.txt alone is just the website
 # data: BBBC039 images.zip, masks.zip -> unpack so that
 #   data/{validation,test}/{images,masks}/ exist (see data/splits/*.txt for the split)
 python -m pytest                                   # synthetic-image tests (17)

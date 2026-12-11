@@ -1,0 +1,5 @@
+-r requirements.txt
+cellpose==4.2.1.1
+pytest==9.1.1
+scikit-learn==1.10.0
+torch==2.15.0
