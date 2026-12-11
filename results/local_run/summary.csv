@@ -1,0 +1,2 @@
+method,n_images,n_gt,n_pred,f1_mean,f1_std,precision_mean,recall_mean,mean_matched_iou,f1_pooled,count_error_total,count_error_rel,count_abs_error_per_image,pixel_dice_mean,seconds_per_image
+classical,50,5720,5142,0.9001480082866609,0.09501395637702373,0.9531462038220004,0.8575660990914915,0.9027747433433935,0.9057263855643529,-578,-0.10104895104895105,11.56,0.9513941314020173,3.800017166137695
