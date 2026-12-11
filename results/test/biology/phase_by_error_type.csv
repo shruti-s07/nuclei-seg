@@ -1,0 +1,11 @@
+source,category,debris,sub_G1,G1,S,G2_M,above_4N
+cellpose,correct,179,642,3028,608,783,92
+cellpose,false_positive,43,6,0,0,0,0
+cellpose,merge,0,3,30,0,8,0
+cellpose,other,15,0,1,0,0,1
+cellpose,split_fragment,15,10,11,1,0,2
+classical,correct,74,546,2746,569,772,105
+classical,false_positive,9,0,0,0,0,0
+classical,merge,0,5,40,13,59,45
+classical,other,34,53,2,0,0,0
+classical,split_fragment,9,50,7,2,2,0
