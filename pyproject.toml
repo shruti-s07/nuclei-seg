@@ -15,6 +15,3 @@ dependencies = [
     "scipy==1.18.1",
     "tifffile==2026.11.26",
 ]
-
-[tool.vercel]
-entrypoint = "src.web:app"
