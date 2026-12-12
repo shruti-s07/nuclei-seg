@@ -34,6 +34,7 @@ from .preprocess import subtract_background
 
 MAX_UPLOAD_MB = 50
 MAX_PIXELS = 4096 * 4096  # bigger images would take minutes on a CPU
+MAX_MASK_OBJECTS = 5000  # BBBC039 images have up to ~500 nuclei
 METHODS = {"classical": ["classical"], "cellpose": ["cellpose"], "both": ["classical", "cellpose"]}
 LABELS = {"classical": "CLASSICAL", "cellpose": "CELLPOSE", "ground_truth": "GROUND TRUTH"}
 PHASE_NAMES = {"sub_G1": "SUB-G1", "G1": "G1", "S": "S", "G2_M": "G2/M", "above_4N": ">4N"}
@@ -92,7 +93,12 @@ def read_mask(data: bytes, filename: str) -> np.ndarray:
         arr = tifffile.imread(stdio.BytesIO(data))
     else:
         arr = np.asarray(Image.open(stdio.BytesIO(data)))
-    return labels_from_coloured(np.squeeze(arr))
+    labels = labels_from_coloured(np.squeeze(arr))
+    # A photo uploaded as the mask turns into hundreds of thousands of one-pixel "nuclei",
+    # and matching those against the prediction runs out of memory. Real masks have far fewer.
+    if labels.max() > MAX_MASK_OBJECTS:
+        raise ValueError(f"mask has {labels.max():,} objects; it looks like an image, not a label mask")
+    return labels
 
 
 # ---------- encoding results for the page ----------
